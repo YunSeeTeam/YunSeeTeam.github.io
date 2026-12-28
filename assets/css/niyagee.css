@@ -12,7 +12,7 @@
 }
 @font-face {
   font-family: 'NG Headline';
-  src: url('../niyagee/fonts/headline-sc.woff2') format('woff2');
+  src: url('../niyagee/fonts/headline-sc.woff2?v=20261228b') format('woff2');
   font-weight: 500 800;
   font-display: swap;
 }
@@ -299,8 +299,11 @@ details[open] > summary.rel-head span::after { transform: translateY(4px) rotate
 .apart .f-right { transform: translate(150px, 86px); opacity: 0; }
 .last h2 { margin-bottom: 36px; }
 .last .last-note, .last .last-help { color: #b3b4bf; font-size: 16px; }
-.last-note { margin-top: 18px; }
-.facts { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 18px 56px; margin: 40px 0 28px; }
+.last-go { display: grid; justify-content: start; gap: 12px; }
+.btn--line { background: transparent; box-shadow: inset 0 0 0 1.5px #55565f; transition: background-color .3s, box-shadow .3s, transform .5s var(--ease); }
+@media (hover: hover) { .btn--line:hover { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px #fff; } .btn--line:hover svg { animation: none; } }
+.last-note { min-height: 28px; margin-top: 14px; }  /* 平时空着，点下载后显示状态 */
+.facts { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 18px 56px; margin: 14px 0 28px; }
 .facts dt { color: #9b9ca8; font-size: 14px; }
 .facts dd { font: 700 19px/1.5 var(--head); }
 .sum { margin-top: 18px; }
@@ -417,6 +420,7 @@ details[open] > summary.rel-head span::after { transform: translateY(4px) rotate
 
   .last { grid-template-columns: minmax(0, 1fr); padding-top: 88px; }
   .last-box { width: 62vw; }
+  .last-go { justify-content: stretch; }
   .last .btn { width: 100%; padding-inline: 0; }
   .facts { grid-template-columns: 1fr 1fr; gap: 16px; justify-content: stretch; }
   .facts dd { font-size: 17px; white-space: nowrap; }
