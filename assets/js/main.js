@@ -565,6 +565,41 @@
   }
 
   /* ======================================================================
+     05b. 旗下产品
+     ====================================================================== */
+  function renderProducts() {
+    // 微信 / QQ 内置浏览器和 iPhone 不能直接下载安装包，先到产品官网看提示
+    const direct = !/MicroMessenger|\bQQ\/|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    $('#product-list').innerHTML = PRODUCTS.map((p, i) => {
+      const r = p.release;
+      const facts = r ? [`V${r.version}`, `${Math.round(r.size / 1e6)} MB`, r.date.replace(/-/g, '.')] : [];
+      return `
+      <article class="product" style="--i:${i}">
+        <div class="product-art" aria-hidden="true">
+          <span class="product-box">
+            <img src="${esc(p.art.box)}" alt="" width="436" height="490" decoding="async">
+            <span class="product-wheel"><img src="${esc(p.art.wheel)}" alt="" width="160" height="160" decoding="async"></span>
+          </span>
+        </div>
+        <div class="product-body">
+          <span class="meta">${esc(p.kind)}</span>
+          <h3 class="product-name"><a href="${esc(p.url)}">${esc(p.name)}</a></h3>
+          <p class="product-desc">${esc(p.desc)}</p>
+          <div class="product-tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <div class="product-foot">
+            <span class="product-facts">${facts.map(f => `<span>${esc(f)}</span>`).join('')}</span>
+            <span class="product-links">
+              ${r ? `<a class="btn" href="${esc(direct ? r.download : p.url + '#download')}" rel="nofollow"><span>下载 APK</span><span aria-hidden="true">↓</span></a>` : ''}
+              <a class="btn btn--solid" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><span>进入官网</span><span>→</span></a>
+            </span>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  /* ======================================================================
      06. 开源项目
      ====================================================================== */
   function renderProjects() {
@@ -850,7 +885,7 @@
   /* ======================================================================
      12. 导航 / 滚动
      ====================================================================== */
-  const SECTIONS = ['top', 'core', 'club', 'awards', 'projects', 'partners', 'friends', 'join'];
+  const SECTIONS = ['top', 'core', 'club', 'awards', 'products', 'projects', 'partners', 'friends', 'join'];
 
   function initNav() {
     const topbar = $('#topbar');
@@ -935,6 +970,7 @@
     renderRoster();
     renderClubTip();
     renderAwards();
+    renderProducts();
     renderProjects();
     renderPartners();
     renderFriends();

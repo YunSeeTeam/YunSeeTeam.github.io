@@ -1,0 +1,42 @@
+# 定时同步 NiyaGee 的版本信息和下载链接（见 tools/sync-niyagee.py）。
+# 发布新版后不想等，可以在仓库的 Actions 页手动运行一次。
+name: 同步 NiyaGee 版本
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-niyagee
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 取最新版本
+        run: python3 tools/sync-niyagee.py
+      - name: 有变化就提交
+        id: commit
+        run: |
+          git add assets/niyagee/release.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: 同步 NiyaGee 版本信息'
+          git pull --rebase
+          git push
+          echo 'changed=1' >> "$GITHUB_OUTPUT"
+      # 用 GITHUB_TOKEN 推送不会触发 Pages 构建，这里主动请求一次
+      - name: 重新发布网站
+        if: steps.commit.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -1142,6 +1142,81 @@ html[data-theme="dark"] .content-stack { box-shadow: 0 18px 50px rgba(0, 0, 0, .
 .awards-wrap.is-open .awards-toggle-icon { transform: rotate(180deg); }
 
 /* --------------------------------------------------------------------------
+   11b. 旗下产品
+   -------------------------------------------------------------------------- */
+.product-list { display: grid; gap: 1px; height: 100%; background: var(--line); }
+.product {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: 420px;
+  background: var(--panel);
+}
+.product::after {                     /* 底部信号线，悬停时从左到右走满 */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .7s var(--ease);
+}
+.product:hover::after, .product:focus-within::after { transform: scaleX(1); }
+
+/* 与产品官网首屏同一个底色，点进去时盒子直接放大过去 */
+.product-art { display: grid; place-items: center; overflow: hidden; background: #0b0b0d; }
+.product-box {
+  position: relative;
+  display: block;
+  width: min(62%, 260px);
+  view-transition-name: niyagee-box;
+  transition: transform .8s var(--ease);
+}
+.product-box img { width: 100%; height: auto; }
+.product-box .product-wheel {
+  position: absolute;
+  left: 31.65%; top: 28.8%;
+  width: 36.7%;
+  view-transition-name: niyagee-wheel;
+}
+.product-wheel img { animation: productWheel 9s linear infinite; }
+.product:hover .product-box { transform: scale(1.06); }
+@keyframes productWheel { to { transform: rotate(1turn); } }
+
+.product-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 2.6vw, 40px);
+}
+.product-name {
+  margin: 16px 0 0;
+  font-size: clamp(40px, 4.4vw, 72px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.product-name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }   /* 整块可点 */
+.product-name a:focus-visible { outline: 0; }
+.product-name a:focus-visible::after { outline: 2px solid var(--signal); outline-offset: 2px; }
+.product-desc { max-width: 34em; margin: 20px 0 0; font-size: 15px; line-height: 1.75; color: var(--muted); }
+.product-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.product-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 32px;
+}
+.product-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 12px/1.4 var(--mono); color: var(--muted); }
+.product-links { display: flex; gap: 10px; }
+.product-links .btn { z-index: 2; }
+
+/* --------------------------------------------------------------------------
    12. 开源项目
    -------------------------------------------------------------------------- */
 .proj-grid {
@@ -1701,7 +1776,7 @@ html.theme-fallback body { animation: themeFade .4s var(--ease); }
    -------------------------------------------------------------------------- */
 /* 页眉的两个断点单独放：工具区多了「文库」按钮，主导航需要比网格更早收紧 / 收起，
    否则 1241–1280、861–950 两段宽度下导航文字会被挤成两行 */
-@media (max-width: 1320px) {
+@media (max-width: 1420px) {
   .topbar-sub { display: none; }
   .topnav a { padding: 10px 10px; font-size: 12px; }
   .topnav a i { display: none; }
@@ -1713,6 +1788,7 @@ html.theme-fallback body { animation: themeFade .4s var(--ease); }
 
 @media (max-width: 1040px) {
   .rail { display: none; }
+  .topnav a { padding: 10px 6px; }
   .section-grid, .section--flip .section-grid { grid-template-columns: 148px minmax(0, 1fr) 72px; }
   .section--flip .section-rail  { grid-column: 3; grid-row: 1; }
   .section--flip .content-stack { grid-column: 2; grid-row: 1; }
@@ -1776,6 +1852,9 @@ html.theme-fallback body { animation: themeFade .4s var(--ease); }
   .section-rail, .section--flip .section-rail  { grid-column: 2; grid-row: 2; }
   .core-grid, .proj-grid, .partner-grid { grid-template-columns: minmax(0, 1fr); }
   .partner { min-height: 0; }
+  .product { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .product-art { padding: 40px 0; }
+  .product-box { width: min(52%, 220px); }
   .footer-top { grid-template-columns: 1fr; }
   .award { grid-template-columns: 62px minmax(0, 1fr); row-gap: 12px; }
   .award-rank { grid-column: 2; text-align: left; }
@@ -1790,12 +1869,15 @@ html.theme-fallback body { animation: themeFade .4s var(--ease); }
   .section-copy { margin-top: 14px; }
   .section-rail strong { left: 9px; font-size: 19px; }
   .section-rail span { left: 10px; }
+  .section-rail--mute::before { left: 0; }  /* 窄栏里靠边，不压住文字 */
   .kpi-grid { grid-template-columns: 1fr 1fr; }
   .kpi { padding: 15px 13px 18px; }
   .kpi-value { margin-top: 18px; font-size: 24px; }
   .core-card { min-height: 0; padding: 20px; }
   .partner { padding: 20px; }
   .partner-logo { width: 76px; height: 76px; }
+  .product-links { width: 100%; }
+  .product-links .btn { flex: 1; padding: 0 10px; }
   .roster-head { flex-direction: column; align-items: flex-start; }
   .club-tip { grid-template-columns: auto minmax(0, 1fr); padding: 16px; }
   .club-tip-link { grid-column: 1 / -1; justify-content: center; }
