@@ -21,7 +21,7 @@
 
   <link rel="preload" href="assets/niyagee/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/niyagee/fonts/headline-sc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/niyagee.css">
+  <link rel="stylesheet" href="assets/css/niyagee.css?v=20261228">
   <link rel="expect" href="#box" blocking="render">
   <!-- 有脚本且没有要求减少动效时，首屏才固定并随滚动打开；否则直接按普通页面排版 -->
   <script>
@@ -308,7 +308,8 @@
   <form method="dialog"><button class="btn">知道了</button></form>
 </dialog>
 
-<script src="assets/niyagee/release.js"></script>
-<script src="assets/js/niyagee.js" onerror="document.documentElement.classList.remove('motion')"></script>
+<!-- 改过 CSS 或 JS 后，把三个页面里的 v= 换成当天日期，否则 Cloudflare 最多会继续发 4 小时旧文件 -->
+<script>document.write('<script src="assets/niyagee/release.js?t=' + Math.floor(Date.now() / 6e5) + '"><\/script>')</script>
+<script src="assets/js/niyagee.js?v=20261228" onerror="document.documentElement.classList.remove('motion')"></script>
 </body>
 </html>

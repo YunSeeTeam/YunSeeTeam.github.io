@@ -29,7 +29,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261228">
   <!-- 进入产品官网时，产品插画会平滑放大成那边的首屏 -->
   <style>@view-transition{navigation:auto}</style>
   <noscript><style>#boot{display:none!important}.reveal,[data-stagger]>*{opacity:1!important;transform:none!important}.wm-char{transform:none!important}</style></noscript>
@@ -496,10 +496,11 @@ TEAM</div>
 </footer>
 
 <!-- 手写签名：Vara.js 手写动画库 + Pacifico 字体数据（均自托管，无网络请求） -->
+<!-- 改过 CSS 或 JS 后，把三个页面里的 v= 换成当天日期，否则 Cloudflare 最多会继续发 4 小时旧文件 -->
 <script src="assets/vendor/vara.min.js"></script>
 <script src="assets/vendor/vara-font.js"></script>
-<script src="assets/niyagee/release.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script>document.write('<script src="assets/niyagee/release.js?t=' + Math.floor(Date.now() / 6e5) + '"><\/script>')</script>
+<script src="assets/js/data.js?v=20261228"></script>
+<script src="assets/js/main.js?v=20261228"></script>
 </body>
 </html>

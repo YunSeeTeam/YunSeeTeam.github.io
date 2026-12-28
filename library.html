@@ -26,8 +26,8 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/library.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261228">
+  <link rel="stylesheet" href="assets/css/library.css?v=20261228">
   <noscript><style>.reveal,[data-stagger]>*{opacity:1!important;transform:none!important}.wm-char{transform:none!important}</style></noscript>
 </head>
 <body data-page="library">
@@ -280,11 +280,12 @@ DOCS</div>
   </div>
 </footer>
 
+<!-- 改过 CSS 或 JS 后，把三个页面里的 v= 换成当天日期，否则 Cloudflare 最多会继续发 4 小时旧文件 -->
 <script src="assets/vendor/vara.min.js"></script>
 <script src="assets/vendor/vara-font.js"></script>
-<script src="assets/js/data.js"></script>
+<script src="assets/js/data.js?v=20261228"></script>
 <!-- library.js 先于 main.js：目录需在 main.js 绑定滚动揭示前渲染好 -->
-<script src="assets/js/library.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/library.js?v=20261228"></script>
+<script src="assets/js/main.js?v=20261228"></script>
 </body>
 </html>
