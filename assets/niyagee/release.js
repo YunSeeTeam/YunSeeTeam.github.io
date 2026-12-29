@@ -1,14 +1,25 @@
 /* 由 tools/sync-niyagee.py 生成，不要手动修改。 */
 window.NIYAGEE_RELEASE = {
-  "version": "0.6.0",
-  "versionCode": 8,
-  "date": "2026-12-28",
-  "title": "新增 TuneFlow 音乐播放器和 Airplane mode",
-  "size": 201734959,
-  "sha256": "0bdd9e88ac272fc84dd7e6611913b2e8cd2a7bb520fe32c75515511961f4a3f0",
+  "version": "0.6.1",
+  "versionCode": 9,
+  "date": "2026-12-29",
+  "title": "提升运行性能，页面切换更流畅",
+  "size": 202083334,
+  "sha256": "aa4956946186b76fbb027d5c04ad40a648f751f36e023ba414ec7b638ced79d6",
   "minOs": "Android 12（API 31）",
-  "download": "https://console.karpov.cn/api/storage/proxy/eyJjIjo4LCJrIjoiYXBwcy8xMDAxMi9yZWxlYXNlcy8yMDI2MTIvMGVkM2ZlMTRjMjczLU5peWFHZWUtdjAuNi4wLmFwayIsImEiOjEwMDEyLCJkIjp0cnVlLCJuIjoiMGVkM2ZlMTRjMjczLU5peWFHZWUtdjAuNi4wLmFwayJ9.DnrdEAFEI_wINAUcbMHLDQ",
+  "download": "https://console.karpov.cn/api/storage/proxy/eyJjIjo4LCJrIjoiYXBwcy8xMDAxMi9yZWxlYXNlcy8yMDI2MTIvMDcxM2YxOWVmY2MyLU5peWFHZWUtdjAuNi4xLmFwayIsImEiOjEwMDEyLCJkIjp0cnVlLCJuIjoiMDcxM2YxOWVmY2MyLU5peWFHZWUtdjAuNi4xLmFwayJ9.km9QaAnPAJkne_L-VP8EwQ",
   "history": [
+    {
+      "version": "0.6.1",
+      "date": "2026-12-29",
+      "title": "提升运行性能，页面切换更流畅",
+      "notes": [
+        "启动时提前加载首页小组件、工具卡片和「我的」常用面板。进度条跟随实际加载进度变化，准备好后即可进入。",
+        "优化底部导航切换，减少从「工具」返回首页时的掉帧，保留小组件的浏览位置。",
+        "改善「我的」中账号、应用图标和更新日志等面板展开时的流畅度。",
+        "TuneFlow 新增每日推荐、私人 FM 和听歌报告，支持智能续播与云端同步。"
+      ]
+    },
     {
       "version": "0.6.0",
       "date": "2026-12-28",
