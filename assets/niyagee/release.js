@@ -1,14 +1,27 @@
 /* 由 tools/sync-niyagee.py 生成，不要手动修改。 */
 window.NIYAGEE_RELEASE = {
-  "version": "0.6.1",
-  "versionCode": 9,
-  "date": "2026-12-29",
-  "title": "提升运行性能，页面切换更流畅",
-  "size": 202083334,
-  "sha256": "aa4956946186b76fbb027d5c04ad40a648f751f36e023ba414ec7b638ced79d6",
+  "version": "0.6.2",
+  "versionCode": 10,
+  "date": "2026-12-31",
+  "title": "Nexora 新增直播与回看，图像工具升级",
+  "size": 214644515,
+  "sha256": "04af7187abcb42cde1f6fae436263a607716292d1d141db6342ae163ce947761",
   "minOs": "Android 12（API 31）",
-  "download": "https://console.karpov.cn/api/storage/proxy/eyJjIjo4LCJrIjoiYXBwcy8xMDAxMi9yZWxlYXNlcy8yMDI2MTIvMDcxM2YxOWVmY2MyLU5peWFHZWUtdjAuNi4xLmFwayIsImEiOjEwMDEyLCJkIjp0cnVlLCJuIjoiMDcxM2YxOWVmY2MyLU5peWFHZWUtdjAuNi4xLmFwayJ9.km9QaAnPAJkne_L-VP8EwQ",
+  "download": "https://console.karpov.cn/api/storage/proxy/eyJjIjo4LCJrIjoiYXBwcy8xMDAxMi9yZWxlYXNlcy8yMDI2MTIvNzVmNGJiYjA2YjRiLU5peWFHZWUtdjAuNi4yLmFwayIsImEiOjEwMDEyLCJkIjp0cnVlLCJuIjoiNzVmNGJiYjA2YjRiLU5peWFHZWUtdjAuNi4yLmFwayJ9.-uL-_D9BN4BRUNZIs17eQw",
   "history": [
+    {
+      "version": "0.6.2",
+      "date": "2026-12-31",
+      "title": "Nexora 新增直播与回看，图像工具升级",
+      "notes": [
+        "Nexora 新增 Live，可搜索、收藏频道和查看节目单。部分央视频道支持回看，部分线路可录制节目，保存后可离线观看。",
+        "Nexora 的 D-X 升级为 AllParser，支持解析多个平台的公开图片和视频链接，也可以直接粘贴分享文案。原有记录继续保留。",
+        "Omnix 支持拼图、制作 GIF、图片混淆与还原。压缩图片时可自选最大宽度、画质和格式。",
+        "Decodia 支持生成条码、判断码制和离线识别中英文。StegMini 新增「图像工坊」，可检查图片文件、查看位平面和拆分动图。",
+        "Cipheria 扩充古典密码算法，支持按别名搜索、一键填入示例，切换加解密时可沿用原有参数。",
+        "TuneFlow 新增备用播放线路，可在「插件管理」中单独开启或关闭。"
+      ]
+    },
     {
       "version": "0.6.1",
       "date": "2026-12-29",
