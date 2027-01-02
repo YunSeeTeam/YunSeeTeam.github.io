@@ -1,14 +1,27 @@
 /* 由 tools/sync-niyagee.py 生成，不要手动修改。 */
 window.NIYAGEE_RELEASE = {
-  "version": "0.6.2",
-  "versionCode": 10,
-  "date": "2026-12-31",
-  "title": "Nexora 新增直播与回看，图像工具升级",
-  "size": 214644515,
-  "sha256": "04af7187abcb42cde1f6fae436263a607716292d1d141db6342ae163ce947761",
+  "version": "0.6.5",
+  "versionCode": 11,
+  "date": "2027-01-02",
+  "title": "新增 AI News 与 Sheep，升级音乐播放和图像识别",
+  "size": 215734361,
+  "sha256": "f51597c48ed41ca624ef25d085d434a14cb3319baccd1ad6cebd1af3b61199cf",
   "minOs": "Android 12（API 31）",
-  "download": "https://console.karpov.cn/api/storage/proxy/eyJjIjo4LCJrIjoiYXBwcy8xMDAxMi9yZWxlYXNlcy8yMDI2MTIvNzVmNGJiYjA2YjRiLU5peWFHZWUtdjAuNi4yLmFwayIsImEiOjEwMDEyLCJkIjp0cnVlLCJuIjoiNzVmNGJiYjA2YjRiLU5peWFHZWUtdjAuNi4yLmFwayJ9.-uL-_D9BN4BRUNZIs17eQw",
+  "download": "https://console.karpov.cn/api/storage/proxy/eyJjIjo4LCJrIjoiYXBwcy8xMDAxMi9yZWxlYXNlcy8yMDI3MDEvNWZlNzhhYTI5MzBiLU5peWFHZWUtdjAuNi41LmFwayIsImEiOjEwMDEyLCJkIjp0cnVlLCJuIjoiNWZlNzhhYTI5MzBiLU5peWFHZWUtdjAuNi41LmFwayJ9.OcbVX1nca702xUu-DVWwIg",
   "history": [
+    {
+      "version": "0.6.5",
+      "date": "2027-01-02",
+      "title": "新增 AI News 与 Sheep，升级音乐播放和图像识别",
+      "notes": [
+        "新增 AI News，可浏览 AI 热点、追踪事件进展、查看报道原文。日报支持翻页和长文两种阅读方式，也可以回看往期内容。",
+        "新增 Sheep，集中查看各家大模型的免费额度和领取条件。可按手机领取、API 使用等条件筛选，记录领取情况并设置每日提醒。",
+        "TuneFlow 支持管理多个音乐平台的账号、跨平台搜歌、调节播放速度和 A–B 区间循环。可播放的曲目和音质以平台授权为准。",
+        "Mosaic 新增简繁汉字和中文标点识别，可导入字体、补充已知文字，逐字核对候选结果。",
+        "改进 Nexora 中 AllParser 对 X、哔哩哔哩和抖音分享链接的识别，遇到需要登录、验证或限制保存的情况时提供更明确的提示。",
+        "优化工具首次打开、列表滚动和液态玻璃动效，减少切换页面时的卡顿。"
+      ]
+    },
     {
       "version": "0.6.2",
       "date": "2026-12-31",
